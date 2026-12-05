@@ -4,6 +4,9 @@
   "version": "0.0.0",
   "private": true,
   "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22.17"
+  },
   "license": "MIT",
   "keywords": [
     "Multiverse",
@@ -19,15 +22,31 @@
     "build": "vite build"
   },
   "devDependencies": {
-    "@iconify-json/vscode-icons": "^1.2.17",
-    "@sveltejs/adapter-static": "^3.0.10",
-    "@sveltejs/kit": "^2.69.1",
-    "@sveltejs/vite-plugin-svelte": "^6.2.1",
-    "@sveltepress/theme-default": "7.0.2",
-    "@sveltepress/vite": "1.3.2",
-    "@types/node": "^22.13.14",
-    "svelte": "^5.55.7",
-    "typescript": "^5.1.6",
-    "vite": "^7.3.7"
+    "@iconify-json/vscode-icons": "^1.2.104",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@sveltepress/theme-default": "8.12.3",
+    "@sveltepress/vite": "1.10.0",
+    "@types/node": "^22.20.7",
+    "svelte": "^5.60.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1"
+  },
+  "overrides": {
+    "@vite-pwa/sveltekit": {
+      "@sveltejs/kit": "$@sveltejs/kit"
+    },
+    "vite-plugin-pwa": {
+      "vite": "$vite"
+    }
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "@vite-pwa/sveltekit>@sveltejs/kit": "3",
+        "vite-plugin-pwa>vite": "8"
+      }
+    }
   }
 }

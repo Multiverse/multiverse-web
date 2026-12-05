@@ -1,3 +1,5 @@
+import adapter from '@sveltejs/adapter-static'
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 import { defaultTheme } from '@sveltepress/theme-default'
 import { sveltepress } from '@sveltepress/vite'
 import { defineConfig } from 'vite'
@@ -8,6 +10,7 @@ import netherportalsSidebar from './config/sidebar/netherportals.js'
 import inventoriesSidebar from './config/sidebar/inventories.js'
 import portalsSidebar from './config/sidebar/portals.js'
 import signportalsSidebar from './config/sidebar/signportals.js'
+import { fixSidebarActiveLink, plainMarkdownImages } from './config/sveltepress-workarounds.js'
 
 const githubSponsorSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="0.9em" height="0.9em" viewBox="0 0 24 24">
     <path fill="pink"
@@ -19,7 +22,9 @@ const config = defineConfig({
 		hmr: { overlay: false },
 	},
 	plugins: [
+		fixSidebarActiveLink(),
 		sveltepress({
+			remarkPlugins: [plainMarkdownImages],
 			theme: defaultTheme({
 				docsearch : {
 					appId : '56HWOVX855',
@@ -98,6 +103,22 @@ const config = defineConfig({
 			siteConfig: {
 				title: 'Multiverse',
 				description: 'The original Bukkit Multi-World Plugin!',
+			},
+			// Search is provided by DocSearch, so skip the local Pagefind index.
+			pagefind: false,
+			// SvelteKit 3 no longer reads svelte.config.js; its config lives here.
+			svelteKitOptions: {
+				extensions: ['.svelte', '.md'],
+				preprocess: [vitePreprocess()],
+				adapter: adapter({
+					pages: 'dist',
+				}),
+				prerender: {
+					handleMissingId: 'ignore',
+				},
+				compilerOptions: {
+					runes: true,
+				},
 			},
 		}),
 	],

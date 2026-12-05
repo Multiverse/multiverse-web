@@ -173,7 +173,7 @@ If you want to preview your changes in a live browser before submitting, you can
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/en/download) (LTS version recommended)
+- [Node.js](https://nodejs.org/en/download) 22.17 or newer (the current LTS is recommended)
 - [pnpm](https://pnpm.io/installation)
 
 ### Setup

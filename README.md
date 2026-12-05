@@ -41,4 +41,4 @@ pnpm i
 pnpm run dev
 ```
 
-Requires [Node.js](https://nodejs.org/en/download) and [pnpm](https://pnpm.io/installation).
+Requires [Node.js](https://nodejs.org/en/download) 22.17 or newer and [pnpm](https://pnpm.io/installation).
