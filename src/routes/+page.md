@@ -1,5 +1,4 @@
 ---
-title: Home
 heroImage: /multiverse5.svg
 tagline: One server. Endless possibilities.
 actions:

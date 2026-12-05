@@ -1,0 +1,70 @@
+/*
+ * Brand colour overrides for @sveltepress/theme-default 8.
+ *
+ * `themeColor` in vite.config.js recolours the theme's utility classes, but
+ * theme 8 also hard-codes its default rose/amber palette in a few places that
+ * `themeColor` does not reach. This file recolours those to the site's brand.
+ *
+ * The theme's rules carry Svelte's scoping class, so each selector here is
+ * prefixed with `:root` (repeated where needed) to have higher specificity
+ * than the rule it replaces. That way stylesheet load order does not matter.
+ */
+
+:root {
+	/* Keep in sync with themeColor in vite.config.js (RGB channels). */
+	--mv-primary: 26 164 184; /* themeColor.primary  #1aa4b8 */
+	--mv-hover: 26 140 184; /* themeColor.hover    #1a8cb8 */
+	--mv-gradient-start: 98 207 244; /* gradient.start #62cff4 */
+	--mv-gradient-end: 44 103 242; /* gradient.end   #2c67f2 */
+}
+
+/* Home page: glow behind the hero (theme: Home.svelte). */
+:root:root .home-page::before {
+	background:
+		radial-gradient(55% 55% at 30% 10%, rgb(var(--mv-gradient-start) / 16%), transparent 70%),
+		radial-gradient(45% 45% at 70% 12%, rgb(var(--mv-gradient-end) / 12%), transparent 65%),
+		radial-gradient(30% 30% at 50% 35%, rgb(var(--mv-primary) / 9%), transparent 60%);
+}
+
+:root:root.dark .home-page::before {
+	background:
+		radial-gradient(55% 55% at 30% 10%, rgb(var(--mv-gradient-start) / 18%), transparent 70%),
+		radial-gradient(45% 45% at 70% 12%, rgb(var(--mv-gradient-end) / 16%), transparent 65%),
+		radial-gradient(35% 35% at 50% 35%, rgb(var(--mv-primary) / 12%), transparent 60%);
+}
+
+/* Home page: primary action button hover shadow (theme: ActionButton.svelte). */
+:root .svp-action.svp-action--primary:hover {
+	box-shadow: 0 4px 16px rgb(var(--mv-gradient-end) / 35%);
+}
+
+/* Home page: linked feature card hover glow in dark mode (theme: Feature.svelte). */
+:root.dark .feature-item.clickable:hover {
+	box-shadow:
+		0 14px 28px -10px rgb(0 0 0 / 0.5),
+		0 0 24px -4px rgb(var(--mv-primary) / 0.12);
+}
+
+/*
+ * DocSearch: the theme sets these on `:root:root` so they beat the stylesheet
+ * DocSearch injects at runtime, so one more `:root` is needed here. Blockquote
+ * borders also use --docsearch-primary-color.
+ */
+:root:root:root {
+	--docsearch-primary-color: rgb(var(--mv-primary));
+	--docsearch-logo-color: rgb(var(--mv-primary));
+	--docsearch-highlight-color: rgb(var(--mv-hover));
+	--docsearch-focus-color: rgb(var(--mv-hover));
+	--docsearch-soft-primary-color: rgb(var(--mv-primary) / 12%);
+	--docsearch-hit-highlight-color: rgb(var(--mv-primary) / 14%);
+	--docsearch-searchbox-shadow: inset 0 0 0 1px rgb(var(--mv-primary));
+}
+
+:root:root:root.dark {
+	--docsearch-primary-color: rgb(var(--mv-primary));
+	--docsearch-logo-color: rgb(var(--mv-primary));
+	--docsearch-highlight-color: rgb(var(--mv-primary));
+	--docsearch-focus-color: rgb(var(--mv-primary));
+	--docsearch-soft-primary-color: rgb(var(--mv-primary) / 16%);
+	--docsearch-hit-highlight-color: rgb(var(--mv-primary) / 20%);
+}
