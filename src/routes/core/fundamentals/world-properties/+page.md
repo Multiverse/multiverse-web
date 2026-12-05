@@ -466,6 +466,10 @@ Respawn events include:
 - Dying in the world
 - Using the exit portal in The End after defeating the Ender Dragon (this counts as a respawn event, so setting `respawn-world` on your End world controls where players land after defeating the dragon)
 
+Use the world name (e.g. `world_nether`), as shown with `/mv list --raw`. Since v5.7, the namespaced key (e.g. `minecraft:the_nether`) is also accepted. World aliases are not accepted.
+
+If the value is empty (`''`), `null` or missing, no respawn world is set and the respawn defaults in `config.yml` are used instead. By default, this means the same world, or the linked overworld for nether and end worlds. See [Configure Respawn](/core/how-to/configure-respawn) for details.
+
 **Type:**  
 `String`
 

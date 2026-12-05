@@ -39,7 +39,7 @@ It may work, but its not tested nor supported. Expect bugs and random issues dep
 
 ## Player respawning in the wrong world/location!
 
-If you want Multiverse to handle player respawning, make sure to set the respawn world to the correct world using `/mv modify <death-world> set respawn-world <world>`. Also check the three configuration options `default-respawn-in-overworld`, `default-respawn-within-same-world` and `enforce-respawn-at-world-spawn` in config.yml file which should have already been set to `true` by default.
+If you want Multiverse to handle player respawning, make sure to set the respawn world to the correct world using `/mv modify <death-world> set respawn-world <world>`. Also check the three configuration options `default-respawn-in-overworld`, `default-respawn-within-same-world` and `enforce-respawn-at-world-spawn` in config.yml file which should have already been set to `true` by default. See [Configure Respawn](/core/how-to/configure-respawn) for how these options work together.
 
 Note that respawn also **affects exiting the end**. Minecraft consider exiting the end as a respawn and not a normal portal teleport, so if you want to change the exit location of the end, you can set the respawn world to the overworld that is linked to your end world. 
 

@@ -46,6 +46,10 @@ export default [
         to: "/core/how-to/manage-anchors/",
       },
       {
+        title: "Configure Respawn",
+        to: "/core/how-to/configure-respawn/",
+      },
+      {
         title: "Customise Locale Messages",
         to: "/core/how-to/customise-locales/",
       },
