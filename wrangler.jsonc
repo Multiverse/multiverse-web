@@ -1,0 +1,7 @@
+{
+  "name": "multiverse-web",
+  "compatibility_date": "2025-01-31",
+  "assets": {
+    "directory": "./dist"
+  }
+}
