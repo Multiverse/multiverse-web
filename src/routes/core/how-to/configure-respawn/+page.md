@@ -38,13 +38,15 @@ If the matched row's world does not exist or is not loaded, Multiverse logs a wa
 | `true` (default) | Always the respawn world's spawn, as set with [`/mv setspawn`](/core/fundamentals/commands-usage#Set-Spawn-Command) |
 | `false` | The server's respawn location (e.g. from `/spawnpoint`) if it is in the respawn world, otherwise the respawn world's spawn |
 
+When respawning at the world's spawn, players are spread around it by the [respawn radius](#Respawn-radius).
+
 ### Example
 
 With the default config, a player without a bed dies in `survival_nether`:
 
 1. No bed or anchor, so continue.
 2. No `respawn-world` is set and it is a nether world, so the respawn world is `survival`.
-3. `enforce-respawn-at-world-spawn` is `true`, so they respawn at `survival`'s spawn.
+3. `enforce-respawn-at-world-spawn` is `true`, so they respawn around `survival`'s spawn.
 
 
 :::warning[Warning]
@@ -84,12 +86,13 @@ These options live under the `spawn` section of [`config.yml`](/core/reference/c
 | `default-respawn-in-overworld` | `true` | When no `respawn-world` is set, players dying in a nether or end world respawn in the [linked overworld](#Linked-overworld). Takes priority over `default-respawn-within-same-world`. |
 | `default-respawn-within-same-world` | `true` | When no `respawn-world` is set, players respawn in the world they died in. |
 | `enforce-respawn-at-world-spawn` | `true` | Always respawn at the respawn world's spawn. When `false`, a respawn location already in that world (e.g. from `/spawnpoint`) is kept. |
+| `apply-respawn-radius` | `true` | Spread players around the world's spawn using the `respawn_radius` game rule. See [Respawn radius](#Respawn-radius). |
 
 The world properties `bed-respawn` and `anchor-respawn` (both `true` by default) are set per world with `/mv modify`.
 
 ### Vanilla-like respawn (default)
 
-No changes needed. Players respawn at their bed or anchor if they have one, nether and end deaths go to the linked overworld, and all other deaths respawn at the spawn of the same world.
+No changes needed. Players respawn at their bed or anchor if they have one, nether and end deaths go to the linked overworld, and all other deaths respawn around the spawn of the same world.
 
 ### Respawn everyone at a hub
 
@@ -138,6 +141,22 @@ Turn off both defaults and leave `respawn-world` unset on all worlds:
 ```
 
 Multiverse will still apply any `respawn-world` you do set. On worlds without one, `bed-respawn` and `anchor-respawn` have no effect, since Multiverse leaves the respawn location untouched.
+
+## Respawn radius
+
+Players respawning at a world's spawn are spread to a random safe spot around it, like in vanilla. The distance is set per world by the `respawn_radius` game rule (`spawnRadius` before 1.21.11):
+
+```
+/mv gamerule set respawn_radius 20 survival
+```
+
+Players respawn exactly at the spawn if the radius is `0`, the world's game mode is adventure, or the world has no sky light (e.g. the nether and the end).
+
+To always respawn exactly at the world's spawn, turn it off:
+
+```
+/mv config apply-respawn-radius false
+```
 
 ## Linked overworld
 

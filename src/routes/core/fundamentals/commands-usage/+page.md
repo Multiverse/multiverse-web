@@ -1174,7 +1174,7 @@ Even if you have the `multiverse.teleport.other.w` permission, you can only tele
 - `/mv tp world`
 - `/mv tp Rigby90 world_nether`
 - `/mv tp Rigby90,Jeb_,Notch world`
-- `/mv tp @a b:playerbed`
+- `/mv tp @a r:@self`
 - `/mv tp Jeb_ e:world:70,64,0:90:90`
 
 ### Aliases
@@ -1200,7 +1200,8 @@ The optional `[finer-permission]` suffix is the specific destination name (world
 | Exact (`e`) | `multiverse.teleport.self.e` | `multiverse.teleport.self.e.<worldname>` |
 | Player (`pl`) | `multiverse.teleport.self.pl` | `multiverse.teleport.self.pl.<playername>` |
 | Cannon (`ca`) | `multiverse.teleport.self.ca` | `multiverse.teleport.self.ca.<worldname>` |
-| Bed (`b`) | `multiverse.teleport.self.b` | `multiverse.teleport.self.b.<playername>` |
+| Respawn (`r`) | `multiverse.teleport.self.r` | `multiverse.teleport.self.r.<playername>` or `multiverse.teleport.self.r.@self` |
+| Bed (`b`, deprecated) | `multiverse.teleport.self.b` | `multiverse.teleport.self.b.<playername>` |
 | Portal (`p`) | `multiverse.teleport.self.p` | `multiverse.teleport.self.p.<portalname>` |
 
 Replace `self` with `other` in any of the above to allow teleporting other players.

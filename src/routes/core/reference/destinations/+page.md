@@ -8,7 +8,8 @@ title: "Destinations"
 - [Exact Destinations](#Exact-Destinations)
 - [Player Destinations](#Player-Destinations)
 - [Cannon Destinations](#Cannon-Destinations)
-- [Bed Destinations](#Bed-Destinations)
+- [Respawn Destinations](#Respawn-Destinations)
+- [Bed Destinations](#Bed-Destinations) (deprecated)
 - [Portal Destinations](#Portal-Destinations)
 
 ## Destination Permissions
@@ -100,7 +101,27 @@ Too-high speeds (>40~) for cannon destinations can cause failures. The `moved-wr
 
 If finer permissions is enabled: `multiverse.teleport.self.ca.<worldname>`
 
+## Respawn Destinations
+
+Takes a player to the respawn point (bed, respawn anchor or `/spawnpoint`) of the specified player. For your own respawn point, use `@self`.
+
+### Examples
+
+`/mvtp r:playername`
+`/mvtp r:@self` - teleports the player to their own respawn point.
+
+### Permissions
+
+`multiverse.teleport.self.r`
+`multiverse.teleport.other.r`
+
+If finer permissions is enabled: `multiverse.teleport.self.r.<playername>` or `multiverse.teleport.self.r.@self`
+
 ## Bed Destinations
+
+:::warning[Deprecated]
+Deprecated and will be removed in the future. Use [Respawn Destinations](#Respawn-Destinations) instead: `b:playerbed` becomes `r:@self`, and `b:playername` becomes `r:playername`.
+:::
 
 Takes a player to the bed that the specified player will spawn at if they die. For own's player bed location, use `playerbed`.
 

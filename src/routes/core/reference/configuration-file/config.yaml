@@ -159,6 +159,15 @@ spawn:
   # Set this to false if you want to use a custom spawn location such as /spawnpoint instead of the world's spawn location.
   enforce-respawn-at-world-spawn: true
   
+  # When this option is enabled and players respawn at the world's spawn location,
+  # they will be spread to a random safe location around it based on the `respawn_radius` game rule
+  # (`spawnRadius` on older versions), mimicking the vanilla behavior.
+  # Same as vanilla, this does not apply if the respawn radius is 0, the world's game mode is adventure
+  # or the world has no sky light (e.g. the nether and the end).
+  # ----
+  # Set this to false if you want players to always respawn exactly at the world's spawn location.
+  apply-respawn-radius: true
+  
   
 portal:
   # This config option defines whether or not Multiverse should interfere with's Bukkit's default portal search radius.
@@ -258,11 +267,16 @@ event-priority:
 misc:
   # Change this if you use a custom path for the bukkit.yml file with `--bukkit-settings` startup flag.
   # Note: this config option needs a server restart to take effect.
+  # Note 2: bukkit.yml file has been removed and merged into paper-global.yml since Paper 26.4+
   bukkit-yml-path: bukkit.yml
   
   # Change this if you use a custom path for the server.properties file with `--config` startup flag.
   # Note: this config option needs a server restart to take effect.
   server-properties-path: server.properties
+  
+  # Change this if you use a custom path for the paper-global.yml file with `--paper-global-settings` startup flag.
+  # Note: this config option needs a server restart to take effect.
+  paper-global-config-path: config/paper-global.yml
   
   # When enabled, Multiverse will attempt to automatically detect world generator plugins installed on your server.
   # This option only affects tab-completion within `/mv create` command and output of `/mv generators` command.
@@ -292,4 +306,4 @@ misc:
   
 # This just signifies the version number so we can see what version of config you have.
 # NEVER TOUCH THIS VALUE
-version: 5.2
+version: 5.3
